@@ -1,65 +1,200 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import MatrixRain from "@/components/ui/matrix-rain";
+import HeroText from "@/components/ui/hero-text";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { GlassCard, ScrollFloatElement } from "@/components/ui/glass-cards";
+import AboutMe from "@/components/ui/about-me";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { FloatingNav } from "@/components/ui/floating-navbar";
+
+const Main = () => {
+  const handleResumeClick = () => {
+    const link = document.createElement("a");
+    link.href = "/MY_RESUME__.pdf";
+    link.download = "Aditya_Pathak_Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="relative min-h-[200vh] bg-black">
+      {/* Fixed Background - Raining Effect */}
+      <div className="fixed inset-0 z-0">
+        <MatrixRain />
+      </div>
+
+      {/* Global SVG Filter for Fluid Glass Refraction */}
+      <svg style={{ position: 'absolute', width: 0, height: 0, pointerEvents: 'none' }}>
+        <defs>
+          <filter id="liquid-glass-mobile-v2">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" result="noise" />
+            <feDisplacementMap in="blur" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="liquid-glass-v2">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="blur" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+            <feDisplacementMap in="blur" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* Scrollable Content */}
+      <div className="relative z-10">
+        <FloatingNav />
+
+        {/* Hero Section */}
+        <section id="home">
+          <HeroText />
+        </section>
+
+        {/* Main Content Sections */}
+        <div className="flex flex-col items-center justify-center min-h-screen py-20 px-4 space-y-32">
+
+          <section id="about" className="w-full flex justify-center">
+            <AboutMe />
+          </section>
+
+          <section id="projects" className="w-full flex flex-col items-center">
+            <ScrollReveal
+              baseOpacity={0}
+              enableBlur={true}
+              baseRotation={5}
+              blurStrength={10}
+              textClassName="text-white text-6xl md:text-8xl font-bold tracking-tighter"
+              containerClassName="mb-10"
+              rotationEnd="bottom center"
+              wordAnimationEnd="bottom center"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              PROJECTS
+            </ScrollReveal>
+
+            <ScrollReveal
+              baseOpacity={0.2}
+              enableBlur={true}
+              baseRotation={2}
+              blurStrength={5}
+              textClassName="text-zinc-400 text-xl md:text-2xl max-w-2xl text-center font-light"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              A collection of innovative ideas turned into functional reality.
+            </ScrollReveal>
+
+            {/* Projects Grid */}
+            <div className="mt-16 grid w-full max-w-7xl grid-cols-1 gap-8 px-4 md:grid-cols-2 lg:grid-cols-3">
+              {/* RCV */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="Ranked Choice Voting System (RCV)"
+                  description="Automates instant-runoff elections using ranked ballots, eliminating weakest candidates and redistributing votes until a final winner emerges."
+                  tech={["Python", "File I/O", "Algorithm Design"]}
+                  githubLink="#"
+                  type="project"
+                />
+              </ScrollFloatElement>
+
+              {/* Stock Market */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="Stock Market Prediction System"
+                  description="Fetches historical data and predicts short-term up/down direction using pattern heuristics and moving averages."
+                  tech={["Python", "Pandas", "yFinance", "ML Basics"]}
+                  githubLink="#"
+                  type="project"
+                />
+              </ScrollFloatElement>
+
+              {/* Password Vault */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="Password Login Vault"
+                  description="Secure credential vault using SQLite that auto-opens and logs into apps with stored details, plus time-based greeting."
+                  tech={["Python", "SQLite3", "Selenium"]}
+                  githubLink="#"
+                  type="project"
+                />
+              </ScrollFloatElement>
+            </div>
+          </section>
+
+          <section id="contact" className="w-full flex flex-col items-center">
+            {/* Contact Section */}
+            <ScrollReveal
+              baseOpacity={0}
+              enableBlur={true}
+              baseRotation={5}
+              blurStrength={10}
+              textClassName="text-white text-5xl md:text-7xl font-bold tracking-tighter mb-12"
+              rotationEnd="bottom center"
+              wordAnimationEnd="bottom center"
+            >
+              CONTACT ME
+            </ScrollReveal>
+
+            {/* Contact Cards Grid */}
+            <div className="grid w-full max-w-7xl grid-cols-1 gap-6 px-4 md:grid-cols-2 lg:grid-cols-4">
+              {/* LinkedIn */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="LinkedIn"
+                  description="Connect with me professionally."
+                  type="contact"
+                  icon={<Linkedin size={40} />}
+                  onClick={() => window.open("https://www.linkedin.com/in/aditya-pathak-7b5788396/", "_blank")}
+                />
+              </ScrollFloatElement>
+
+              {/* GitHub */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="GitHub"
+                  description="Explore my repositories."
+                  type="contact"
+                  icon={<Github size={40} />}
+                  onClick={() => window.open("https://github.com/AdityaPathak44", "_blank")}
+                />
+              </ScrollFloatElement>
+
+              {/* Email */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="Email"
+                  description="adityapathak4848@gmail.com"
+                  type="contact"
+                  icon={<Mail size={40} />}
+                  onClick={() => window.location.href = "mailto:adityapathak4848@gmail.com"}
+                />
+              </ScrollFloatElement>
+
+              {/* Phone */}
+              <ScrollFloatElement>
+                <GlassCard
+                  title="Phone"
+                  description="+91 8828686071"
+                  type="contact"
+                  icon={<Phone size={40} />}
+                  onClick={() => window.location.href = "tel:+918828686071"}
+                />
+              </ScrollFloatElement>
+            </div>
+
+            {/* Resume Button */}
+            <div className="mt-12">
+              <InteractiveHoverButton
+                text="RESUME"
+                onClick={handleResumeClick}
+                className="w-48 bg-white dark:bg-black text-black dark:text-white border dark:border-white/[0.2]"
+              />
+            </div>
+          </section>
+
+          <div className="h-[20vh]" /> {/* Spacer for Scroll Completion */}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
-}
+};
+
+export default Main;
